@@ -397,12 +397,12 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 data-anchor-id="introduction">Introduction</h2>
 <p>My MSc dissertation at Presidency University, Kolkata, supervised by Dr.&nbsp;Saurav De, was on <em>probability-based response-adaptive allocation designs in crossover trials</em>. The idea is simple: as patients’ responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.</p>
-<p>I wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the <strong>Live app</strong> link above.</p>
+<p>I wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the <strong>Live app</strong> link.</p>
 </section>
 <section id="try-it" class="level2">
 <h2 data-anchor-id="try-it">Try it</h2>
 <p>The app runs entirely in your browser, so the first load takes a few seconds while R itself is downloaded.</p>
-<iframe src="https://itsdebartha.github.io/rar-crossover-shiny/" width="100%" height="550" style="border: none;"></iframe>
+<iframe src="https://itsdebartha.github.io/rar-crossover-shiny/" width="100%" height="850" style="border: none;"></iframe>
 <p>The dashboard has two tabs:</p>
 <ul>
 <li><strong>Single trial</strong>: choose the true success probabilities <span class="math inline">\(\theta_A\)</span> and <span class="math inline">\(\theta_B\)</span>, the number of patients and the burn-in size, then run one trial. The plot shows each patient’s probability of being allocated to A, updating patient by patient and settling toward its theoretical limit.</li>

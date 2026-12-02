@@ -21,14 +21,14 @@ css: styles.css
 ##  Introduction
 My MSc dissertation at Presidency University, Kolkata, supervised by Dr. Saurav De, was on *probability-based response-adaptive allocation designs in crossover trials*. The idea is simple: as patients' responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.
 
-I wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the **Live app** link above.
+I wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the **Live app** link.
 
 ##  Try it
 The app runs entirely in your browser, so the first load takes a few seconds while R itself is downloaded.
 
 ```{=html}
 <iframe src="https://itsdebartha.github.io/rar-crossover-shiny/"
-        width="100%" height="550" style="border: none;"></iframe>
+        width="100%" height="850" style="border: none;"></iframe>
 ```
 
 The dashboard has two tabs:

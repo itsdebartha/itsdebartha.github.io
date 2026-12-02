@@ -130,7 +130,7 @@
     "href": "rar-crossover-shiny.html#introduction",
     "title": "Response-adaptive allocation simulator",
     "section": "Introduction",
-    "text": "Introduction\nMy MSc dissertation at Presidency University, Kolkata, supervised by Dr. Saurav De, was on probability-based response-adaptive allocation designs in crossover trials. The idea is simple: as patients’ responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.\nI wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the Live app link above."
+    "text": "Introduction\nMy MSc dissertation at Presidency University, Kolkata, supervised by Dr. Saurav De, was on probability-based response-adaptive allocation designs in crossover trials. The idea is simple: as patients’ responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.\nI wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the Live app link."
   },
   {
     "objectID": "rar-crossover-shiny.html#try-it",
