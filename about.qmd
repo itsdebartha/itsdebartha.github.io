@@ -2,6 +2,7 @@
 title: "STOCHASTIC STORIES: A STATS STUDENT'S ADVENTURES"
 listing:
     contents:
+        - "rar-crossover-shiny.qmd"
         - "simplelinreg.qmd"
         - "dicesim.qmd"
     sort: "date desc"

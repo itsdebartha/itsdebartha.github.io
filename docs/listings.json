@@ -2,6 +2,7 @@
   {
     "listing": "/about.html",
     "items": [
+      "/rar-crossover-shiny.html",
       "/simplelinreg.html",
       "/dicesim.html"
     ]

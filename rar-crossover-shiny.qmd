@@ -1,0 +1,81 @@
+---
+title: "Response-adaptive allocation simulator"
+description: "An interactive R Shiny dashboard for a probability-based response-adaptive design, rebuilt from my MSc dissertation."
+category: "Shiny App"
+author: "Debartha Paul"
+date: "12/1/2026"
+about:
+    template: trestles
+    image: rar-crossover.svg
+    links:
+        - icon: github
+          text: GitHub
+          href: https://github.com/itsdebartha/rar-crossover-shiny
+        - icon: globe
+          text: Live app
+          href: https://itsdebartha.github.io/rar-crossover-shiny/
+css: styles.css
+---
+<img src="rar-crossover.svg" width=0 height=0>
+
+##  Introduction
+My MSc dissertation at Presidency University, Kolkata, supervised by Dr. Saurav De, was on *probability-based response-adaptive allocation designs in crossover trials*. The idea is simple: as patients' responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.
+
+I wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the **Live app** link above.
+
+##  Try it
+The app runs entirely in your browser, so the first load takes a few seconds while R itself is downloaded.
+
+```{=html}
+<iframe src="https://itsdebartha.github.io/rar-crossover-shiny/"
+        width="100%" height="850" style="border: none;"></iframe>
+```
+
+The dashboard has two tabs:
+
+- **Single trial**: choose the true success probabilities $\theta_A$ and $\theta_B$, the number of patients and the burn-in size, then run one trial. The plot shows each patient's probability of being allocated to A, updating patient by patient and settling toward its theoretical limit.
+- **Operating characteristics**: run many simulated trials at the same settings and see the average allocation to A, the type I error or power of the test (with its Monte Carlo standard error), and the expected number of patients per trial on the inferior arm, compared with 50:50 randomisation.
+
+##  The design
+Each patient's response $X_k$ is the number of doses until the first success on treatment $k$, so $X_k \sim \text{Geometric}(\theta_k)$. Treatment A is preferred if it produces a success sooner, with ties split evenly:
+$$ R_A = P(X_A < X_B) + \tfrac{1}{2}P(X_A = X_B) = \frac{2\theta_A - \theta_A\theta_B}{2(\theta_A + \theta_B - \theta_A\theta_B)} $$
+
+This equals $1/2$ exactly when $\theta_A = \theta_B$ and exceeds $1/2$ exactly when $\theta_A > \theta_B$, which makes it a natural allocation probability. Since the $\theta$'s are unknown, the trial runs sequentially:
+
+- The first $n_0$ patients get A and the next $n_0$ get B (the burn-in).
+- Before each later patient, the maximum likelihood estimates $\hat\theta_k = 1/\bar X_k$ are computed from all responses so far.
+- The patient is allocated to A with probability $R_A(\hat\theta_A, \hat\theta_B)$.
+
+Because the estimates are consistent, the proportion of patients on A converges to $R_A(\theta_A, \theta_B)$. To test $H_0: \theta_A = \theta_B$ against $H_1: \theta_A > \theta_B$, the delta method gives
+$$ Z_1 = \frac{\sqrt{n}\,\left(1/\bar X_A - 1/\bar X_B\right)}{2\hat\theta_0\sqrt{1-\hat\theta_0}} \xrightarrow{d} N(0,1) $$
+under $H_0$, where $\hat\theta_0$ is the pooled MLE, and we reject when $Z_1 > 1.645$.
+
+##  Revisiting my dissertation
+Rebuilding the simulations was also a chance to check them against the theory, and I found that my original Julia code had a subtle bug: after the burn-in, responses were generated from the current *estimates* of $\theta_A$ and $\theta_B$ rather than from their true values. That made the estimates self-reinforcing instead of convergent. The allocation's variability did not shrink as the number of patients grew, and the test statistic's null distribution was far from $N(0, 1)$, which I had compensated for by calibrating critical values empirically.
+
+In the new version, the true parameters generate every response and the estimates are used only for allocation decisions, which is how a real trial works. The test is now evaluated at its nominal critical value, so the simulated type I error is a genuine check of the asymptotic test rather than $5\%$ by construction.
+
+##  Under the hood
+- **Engine.** All the statistics live in plain R functions with no dependence on Shiny, so they can be used and tested on their own. The app only displays their results.
+- **Checks.** Every formula is compared with hand-computed values, and every simulated quantity with its theoretical value within standard-error-based tolerances. GitHub Actions runs these checks on Linux, Windows and macOS on every push.
+- **Deployment.** The app is exported with [Shinylive](https://posit-dev.github.io/r-shinylive/), which runs R in the browser through WebAssembly, and is served by GitHub Pages, so there is no server behind it.
+
+##  Running it locally
+If you have R installed, you can clone the repository and run:
+```r
+install.packages(c("shiny", "bslib"))
+shiny::runApp()   # from the project folder
+```
+
+The simulation engine can also be used without the app:
+```r
+source("R/engine.R")
+set.seed(1)
+res <- run_simulations(theta_A = 0.6, theta_B = 0.4, n = 200, n0 = 6, M = 1000)
+summarise_sims(res)
+```
+
+##  Scope of Improvement
+The dissertation also covers a second stage: in a crossover trial, each patient's period-2 response depends on how their period-1 response went, which I modelled with decreasing link functions (exponential and inverse-linear). Adding that as a third tab is next on my list.
+
+If you have any suggestions, feel free to contact me. Even better, you could also create an issue with your suggestion on GitHub.

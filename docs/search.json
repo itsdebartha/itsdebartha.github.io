@@ -11,7 +11,7 @@
     "href": "about.html",
     "title": "STOCHASTIC STORIES: A STATS STUDENT’S ADVENTURES",
     "section": "",
-    "text": "SimpleLinReg.jl\n\n\nMy first ever Julia package for doing simple linear regression in two variables.\n\n\n\n\n\nFeb 1, 2023\n\n\nDebartha Paul\n\n\n\n\n\n\n\n\n\n\n\n\nSome Problems on Dice, their Mathematical Treatments and Simulations\n\n\nUndergraduate project on solutions and simulations of some events based on throwing of dice.\n\n\n\n\n\nNov 19, 2022\n\n\nDebartha Paul, Ahel Kundu\n\n\n\n\n\nNo matching items"
+    "text": "Response-adaptive allocation simulator\n\n\nAn interactive R Shiny dashboard for a probability-based response-adaptive design, rebuilt from my MSc dissertation.\n\n\n\n\n\nDec 1, 2026\n\n\nDebartha Paul\n\n\n\n\n\n\n\n\n\n\n\n\nSimpleLinReg.jl\n\n\nMy first ever Julia package for doing simple linear regression in two variables.\n\n\n\n\n\nFeb 1, 2023\n\n\nDebartha Paul\n\n\n\n\n\n\n\n\n\n\n\n\nSome Problems on Dice, their Mathematical Treatments and Simulations\n\n\nUndergraduate project on solutions and simulations of some events based on throwing of dice.\n\n\n\n\n\nNov 19, 2022\n\n\nDebartha Paul, Ahel Kundu\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html#education",
@@ -124,5 +124,54 @@
     "title": "Research",
     "section": "",
     "text": "I am currently working on distributional causal inference, trying to understand how a treatment affects an entire outcome distribution. My current work draws on optimal transport and semiparametric efficiency theory.\n\nManuscript under Preparation\n\nOn the Geometry of Distributional Treatment Effect Heterogeneity, with Dr. Kyle Schindl\n\n\n\nEarlier work\n\nProbability-based Response-adaptive Allocation Design in Crossover Trials, with Dr. Saurav De (Masters Dissertation)"
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#introduction",
+    "href": "rar-crossover-shiny.html#introduction",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Introduction",
+    "text": "Introduction\nMy MSc dissertation at Presidency University, Kolkata, supervised by Dr. Saurav De, was on probability-based response-adaptive allocation designs in crossover trials. The idea is simple: as patients’ responses come in, the trial shifts allocation toward the treatment that appears to be doing better, so fewer patients end up on the worse one, while still allowing a formal test at the end of whether one treatment really is better.\nI wanted to turn that work into something people can actually play with, so I rebuilt it from scratch in R as a Shiny dashboard. You can try it below, or open it in its own tab with the Live app link above."
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#try-it",
+    "href": "rar-crossover-shiny.html#try-it",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Try it",
+    "text": "Try it\nThe app runs entirely in your browser, so the first load takes a few seconds while R itself is downloaded.\n\nThe dashboard has two tabs:\n\nSingle trial: choose the true success probabilities \\(\\theta_A\\) and \\(\\theta_B\\), the number of patients and the burn-in size, then run one trial. The plot shows each patient’s probability of being allocated to A, updating patient by patient and settling toward its theoretical limit.\nOperating characteristics: run many simulated trials at the same settings and see the average allocation to A, the type I error or power of the test (with its Monte Carlo standard error), and the expected number of patients per trial on the inferior arm, compared with 50:50 randomisation."
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#the-design",
+    "href": "rar-crossover-shiny.html#the-design",
+    "title": "Response-adaptive allocation simulator",
+    "section": "The design",
+    "text": "The design\nEach patient’s response \\(X_k\\) is the number of doses until the first success on treatment \\(k\\), so \\(X_k \\sim \\text{Geometric}(\\theta_k)\\). Treatment A is preferred if it produces a success sooner, with ties split evenly: \\[ R_A = P(X_A &lt; X_B) + \\tfrac{1}{2}P(X_A = X_B) = \\frac{2\\theta_A - \\theta_A\\theta_B}{2(\\theta_A + \\theta_B - \\theta_A\\theta_B)} \\]\nThis equals \\(1/2\\) exactly when \\(\\theta_A = \\theta_B\\) and exceeds \\(1/2\\) exactly when \\(\\theta_A &gt; \\theta_B\\), which makes it a natural allocation probability. Since the \\(\\theta\\)’s are unknown, the trial runs sequentially:\n\nThe first \\(n_0\\) patients get A and the next \\(n_0\\) get B (the burn-in).\nBefore each later patient, the maximum likelihood estimates \\(\\hat\\theta_k = 1/\\bar X_k\\) are computed from all responses so far.\nThe patient is allocated to A with probability \\(R_A(\\hat\\theta_A, \\hat\\theta_B)\\).\n\nBecause the estimates are consistent, the proportion of patients on A converges to \\(R_A(\\theta_A, \\theta_B)\\). To test \\(H_0: \\theta_A = \\theta_B\\) against \\(H_1: \\theta_A &gt; \\theta_B\\), the delta method gives \\[ Z_1 = \\frac{\\sqrt{n}\\,\\left(1/\\bar X_A - 1/\\bar X_B\\right)}{2\\hat\\theta_0\\sqrt{1-\\hat\\theta_0}} \\xrightarrow{d} N(0,1) \\] under \\(H_0\\), where \\(\\hat\\theta_0\\) is the pooled MLE, and we reject when \\(Z_1 &gt; 1.645\\)."
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#revisiting-my-dissertation",
+    "href": "rar-crossover-shiny.html#revisiting-my-dissertation",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Revisiting my dissertation",
+    "text": "Revisiting my dissertation\nRebuilding the simulations was also a chance to check them against the theory, and I found that my original Julia code had a subtle bug: after the burn-in, responses were generated from the current estimates of \\(\\theta_A\\) and \\(\\theta_B\\) rather than from their true values. That made the estimates self-reinforcing instead of convergent. The allocation’s variability did not shrink as the number of patients grew, and the test statistic’s null distribution was far from \\(N(0, 1)\\), which I had compensated for by calibrating critical values empirically.\nIn the new version, the true parameters generate every response and the estimates are used only for allocation decisions, which is how a real trial works. The test is now evaluated at its nominal critical value, so the simulated type I error is a genuine check of the asymptotic test rather than \\(5\\%\\) by construction."
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#under-the-hood",
+    "href": "rar-crossover-shiny.html#under-the-hood",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Under the hood",
+    "text": "Under the hood\n\nEngine. All the statistics live in plain R functions with no dependence on Shiny, so they can be used and tested on their own. The app only displays their results.\nChecks. Every formula is compared with hand-computed values, and every simulated quantity with its theoretical value within standard-error-based tolerances. GitHub Actions runs these checks on Linux, Windows and macOS on every push.\nDeployment. The app is exported with Shinylive, which runs R in the browser through WebAssembly, and is served by GitHub Pages, so there is no server behind it."
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#running-it-locally",
+    "href": "rar-crossover-shiny.html#running-it-locally",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Running it locally",
+    "text": "Running it locally\nIf you have R installed, you can clone the repository and run:\ninstall.packages(c(\"shiny\", \"bslib\"))\nshiny::runApp()   # from the project folder\nThe simulation engine can also be used without the app:\nsource(\"R/engine.R\")\nset.seed(1)\nres &lt;- run_simulations(theta_A = 0.6, theta_B = 0.4, n = 200, n0 = 6, M = 1000)\nsummarise_sims(res)"
+  },
+  {
+    "objectID": "rar-crossover-shiny.html#scope-of-improvement",
+    "href": "rar-crossover-shiny.html#scope-of-improvement",
+    "title": "Response-adaptive allocation simulator",
+    "section": "Scope of Improvement",
+    "text": "Scope of Improvement\nThe dissertation also covers a second stage: in a crossover trial, each patient’s period-2 response depends on how their period-1 response went, which I modelled with decreasing link functions (exponential and inverse-linear). Adding that as a third tab is next on my list.\nIf you have any suggestions, feel free to contact me. Even better, you could also create an issue with your suggestion on GitHub."
   }
 ]

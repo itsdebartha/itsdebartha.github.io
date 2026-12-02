@@ -3,7 +3,8 @@
     "about.qmd": [
       "B3049D40",
       "simplelinreg.qmd",
-      "dicesim.qmd"
+      "dicesim.qmd",
+      "rar-crossover-shiny.qmd"
     ]
   }
 }
