@@ -28,7 +28,7 @@ The app runs entirely in your browser, so the first load takes a few seconds whi
 
 ```{=html}
 <iframe src="https://itsdebartha.github.io/rar-crossover-shiny/"
-        width="100%" height="850" style="border: none;"></iframe>
+        width="100%" height="550" style="border: none;"></iframe>
 ```
 
 The dashboard has two tabs:
